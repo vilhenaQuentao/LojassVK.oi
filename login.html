@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login – Roupas VK</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .login-wrapper {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+<div class="login-wrapper">
+  <div class="login-box">
+    <div class="login-logo">ROUPAS VK</div>
+    <div class="login-sub">Sistema de Gestão &mdash; Acesso Restrito</div>
+ 
+    <div class="error-msg" id="login-error">E-mail ou senha incorretos.</div>
+ 
+    <div class="form-group">
+      <label class="form-label">E-mail</label>
+      <input type="email" id="inp-email" class="form-input" placeholder="seu@email.com">
+    </div>
+ 
+    <div class="form-group">
+      <label class="form-label">Senha</label>
+      <input type="password" id="inp-senha" class="form-input" placeholder="••••••••">
+    </div>
+ 
+    <button class="btn-primary" onclick="fazerLogin()">Entrar</button>
+ 
+    <p style="color:var(--text3);font-size:0.78rem;margin-top:1.5rem;text-align:center;">
+      Credenciais padrão: admin@vk.com / admin123
+    </p>
+  </div>
+</div>
+ 
+<script src="/app.js"></script>
+<script>
+  // Se já logado, vai para o dashboard
+  if (isLoggedIn()) location.href = 'dashboard.html';
+ 
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter') fazerLogin();
+  });
+ 
+  function fazerLogin() {
+    const email = document.getElementById('inp-email').value.trim();
+    const senha = document.getElementById('inp-senha').value;
+    const err   = document.getElementById('login-error');
+ 
+    const user = USERS.find(u => u.email === email && u.senha === senha);
+    if (!user) {
+      err.classList.add('visible');
+      return;
+    }
+    err.classList.remove('visible');
+    sessionStorage.setItem('vk_user', JSON.stringify(user));
+    location.href = 'dashboard.html';
+  }
+</script>
+</body>
+</html>
+ 

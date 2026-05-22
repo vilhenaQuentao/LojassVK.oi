@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clientes – Roupas VK</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="app" style="display:flex;min-height:100vh;">
+ 
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-text">Roupas VK</div>
+      <div class="sidebar-logo-sub">Sistema de Gestão</div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-title">Principal</div>
+      <button class="nav-item" data-page="dashboard" onclick="location.href='dashboard.html'">
+        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        Painel
+      </button>
+      <button class="nav-item" data-page="produtos" onclick="location.href='produtos.html'">
+        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+        Produtos
+      </button>
+      <button class="nav-item" data-page="clientes" onclick="location.href='clientes.html'">
+        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        Clientes
+      </button>
+      <button class="nav-item" data-page="vendas" onclick="location.href='vendas.html'">
+        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        Vendas
+      </button>
+      <button class="nav-item" data-page="estoque" onclick="location.href='estoque.html'">
+        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
+        Estoque
+      </button>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-title">Consultas</div>
+      <button class="nav-item" data-page="consultas" onclick="location.href='consultas.html'">
+        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        Consultas
+      </button>
+    </div>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" id="user-avatar">AD</div>
+        <div>
+          <div class="user-name" id="user-name-display">Admin</div>
+          <div class="user-role">Administrador</div>
+        </div>
+        <button class="btn-logout" onclick="fazerLogout()" title="Sair">
+          <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+ 
+  <!-- MAIN -->
+  <main class="main-content">
+    <div class="page-title">Clientes</div>
+    <div class="page-desc">Gerencie a base de clientes da loja</div>
+ 
+    <div class="section-header">
+      <div class="search-bar">
+        <svg class="search-icon" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input type="text" class="search-input" id="search-clientes" placeholder="Buscar cliente..." oninput="renderClientes()">
+      </div>
+      <button class="btn btn-accent" onclick="abrirModalCliente()">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+        Novo Cliente
+      </button>
+    </div>
+ 
+    <div class="card" style="padding:0;">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Nome</th><th>E-mail</th><th>Contato</th><th>Cidade</th><th>Ações</th></tr>
+          </thead>
+          <tbody id="tbody-clientes">
+            <tr><td colspan="5" style="text-align:center;color:var(--text3)">Nenhum cliente cadastrado</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+ 
+<!-- Modal Cliente -->
+<div class="modal-overlay" id="modal-cliente">
+  <div class="modal">
+    <div class="modal-title" id="modal-cliente-title">Novo Cliente</div>
+    <input type="hidden" id="cliente-edit-id">
+    <div class="form-grid-2">
+      <div class="form-group-full">
+        <label class="form-label">Nome Completo *</label>
+        <input type="text" class="form-input" id="cli-nome" placeholder="Nome do cliente">
+      </div>
+      <div class="form-group">
+        <label class="form-label">E-mail</label>
+        <input type="email" class="form-input" id="cli-email" placeholder="email@exemplo.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Contato (Telefone) *</label>
+        <input type="text" class="form-input" id="cli-contato" placeholder="(11) 99999-9999">
+      </div>
+      <div class="form-group-full">
+        <label class="form-label">Cidade</label>
+        <input type="text" class="form-input" id="cli-cidade" placeholder="Cidade">
+      </div>
+    </div>
+    <div id="erro-cliente" class="error-msg"></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="fecharModal()">Cancelar</button>
+      <button class="btn btn-accent" onclick="salvarCliente()">Salvar Cliente</button>
+    </div>
+  </div>
+</div>
+ 
+<!-- Toast -->
+<div class="toast" id="toast"><span class="toast-icon" id="toast-icon">✓</span><span id="toast-msg"></span></div>
+ 
+<script src="/app.js"></script>
+<script>
+requireAuth();
+renderUserInfo();
+highlightNav();
+ 
+function renderClientes() {
+  const q     = (document.getElementById('search-clientes').value || '').toLowerCase();
+  const lista = db.clientes.filter(c =>
+    c.nome.toLowerCase().includes(q) || (c.contato || '').toLowerCase().includes(q)
+  );
+  const tbody = document.getElementById('tbody-clientes');
+  tbody.innerHTML = lista.length
+    ? lista.map(c => `
+      <tr>
+        <td style="font-weight:600;color:var(--text1)">${c.nome}</td>
+        <td style="color:var(--text3)">${c.email || '—'}</td>
+        <td>${c.contato}</td>
+        <td>${c.cidade || '—'}</td>
+        <td>
+          <button class="action-btn action-btn-edit" onclick="editarCliente(${c.id})">Editar</button>
+          <button class="action-btn action-btn-delete" onclick="excluirCliente(${c.id})">Excluir</button>
+        </td>
+      </tr>`).join('')
+    : '<tr><td colspan="5" style="text-align:center;color:var(--text3)">Nenhum cliente encontrado</td></tr>';
+}
+ 
+function abrirModalCliente(id = null) {
+  document.getElementById('modal-cliente-title').textContent = id ? 'Editar Cliente' : 'Novo Cliente';
+  document.getElementById('cliente-edit-id').value = id || '';
+  ['cli-nome','cli-email','cli-contato','cli-cidade'].forEach(f => document.getElementById(f).value = '');
+  document.getElementById('erro-cliente').classList.remove('visible');
+ 
+  if (id) {
+    const c = db.clientes.find(x => x.id === id);
+    if (c) {
+      document.getElementById('cli-nome').value    = c.nome;
+      document.getElementById('cli-email').value   = c.email || '';
+      document.getElementById('cli-contato').value = c.contato;
+      document.getElementById('cli-cidade').value  = c.cidade || '';
+    }
+  }
+  document.getElementById('modal-cliente').classList.add('open');
+}
+ 
+function editarCliente(id) { abrirModalCliente(id); }
+ 
+function fecharModal() {
+  document.getElementById('modal-cliente').classList.remove('open');
+}
+ 
+function salvarCliente() {
+  const nome    = document.getElementById('cli-nome').value.trim();
+  const email   = document.getElementById('cli-email').value.trim();
+  const contato = document.getElementById('cli-contato').value.trim();
+  const cidade  = document.getElementById('cli-cidade').value.trim();
+  const err     = document.getElementById('erro-cliente');
+ 
+  if (!nome || !contato) {
+    err.textContent = 'Preencha Nome e Contato.';
+    err.classList.add('visible');
+    return;
+  }
+  err.classList.remove('visible');
+ 
+  const editId = document.getElementById('cliente-edit-id').value;
+  let lista    = db.clientes;
+ 
+  if (editId) {
+    lista = lista.map(c => c.id == editId ? { ...c, nome, email, contato, cidade } : c);
+    showToast('Cliente atualizado!');
+  } else {
+    lista.push({ id: Date.now(), nome, email, contato, cidade });
+    showToast('Cliente cadastrado!');
+  }
+  db.clientes = lista;
+  fecharModal();
+  renderClientes();
+}
+ 
+function excluirCliente(id) {
+  if (!confirm('Excluir este cliente?')) return;
+  db.clientes = db.clientes.filter(c => c.id !== id);
+  showToast('Cliente excluído.', 'error');
+  renderClientes();
+}
+ 
+renderClientes();
+</script>
+</body>
+</html>
